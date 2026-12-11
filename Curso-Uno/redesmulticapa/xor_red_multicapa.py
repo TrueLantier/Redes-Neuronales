@@ -1,8 +1,5 @@
-"""Entrenamiento de una red neuronal multicapa 2-2-1 para aprender XOR.
-
-Requisitos:
-    pip install numpy
-
+"""
+Entrenamiento de una red neuronal multicapa 2-2-1 para aprender XOR.
 La red usa tanh en la capa oculta y en la capa de salida, y entrena
 mediante descenso del gradiente por lotes (batch gradient descent).
 """
