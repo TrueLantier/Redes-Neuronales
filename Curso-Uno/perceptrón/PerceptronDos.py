@@ -12,7 +12,6 @@ class Perceptron:
         self.b = rng.uniform(-1, 1, n_outputs)
 
         self.max_epochs = max_epochs
-
         self.errors_per_epoch = []
 
 
@@ -36,7 +35,7 @@ class Perceptron:
         elif y.ndim == 1:
             y = y.reshape(-1, 1)
 
-        if X.ndim != 2 or y.ndim != 2 or X.shape[0] != y.shape[0]:
+        if X.ndim != 2 or y.ndim != 2 or (X.shape[0] != y.shape[0]):
             raise ValueError("Datos de entrenamiento incorrectos.")
 
         if X.shape[1] != self.W.shape[1]:
@@ -51,9 +50,7 @@ class Perceptron:
         self.errors_per_epoch = []
 
         for epoch in range(self.max_epochs):
-
             errors = 0
-
             for p, t in zip(X, y):
 
                 # Calcular salida
@@ -83,7 +80,6 @@ class Perceptron:
 
     # Predicción
     def predict(self, X):
-
         X = np.asarray(X, dtype=float)
 
         if X.ndim == 1:
