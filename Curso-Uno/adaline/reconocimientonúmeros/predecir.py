@@ -2,8 +2,7 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageOps
-
-from adaline import cargar_pesos, predecir, salida
+from adaline.reconocimientonúmeros.adaline import cargar_pesos, predecir, salida
 from datos import CARPETA
 
 
@@ -21,7 +20,7 @@ def preparar(ruta):
 
     caja = img.getbbox()
     if caja is None:
-        raise ValueError("No se ve ningun trazo en la imagen")
+        raise ValueError("No se ve ningún trazo en la imagen")
     img = img.crop(caja)
     escala = 20 / max(img.size)                       # el lado mayor pasa a medir 20
     img = img.resize((max(1, round(img.width * escala)),

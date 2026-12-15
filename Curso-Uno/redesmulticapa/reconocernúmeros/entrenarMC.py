@@ -4,7 +4,7 @@ from adaline.reconocimientonúmeros.datos import cargar
 
 X_train, y_train, _, _ = cargar()
 CARPETA = Path(__file__).parent
-red = entrenar(X_train, y_train, epocas=50, alfa=0.01)
+red = entrenar(X_train, y_train, epocas=100, alfa=0.01)
 # W, b = entrenar(X_train, y_train, epocas=5, alfa=0.01)
 guardar(CARPETA / "pesos.npz", red)
 print("Pesos guardados en pesos.npz")

@@ -1,11 +1,14 @@
 import numpy as np
 
+from pathlib import Path
 from mlp import cargar_pesos, predecir
-from adaline.reconocimientonúmeros.datos import CARPETA, cargar
+from adaline.reconocimientonúmeros.datos import cargar
 
+CARPETA = Path(__file__).parent
 _, _, X_test, y_test = cargar()
-W, b = cargar_pesos(CARPETA / "pesos.npz")
-pred = predecir(W, b)
+red = cargar_pesos(CARPETA / "pesos.npz")
+# W, b = cargar_pesos(CARPETA / "pesos.npz")
+pred = predecir(red, X_test)
 
 print(f"Precision en test: {np.mean(pred == y_test):.2%}")
 

@@ -1,8 +1,6 @@
 import sys
-
 import numpy as np
 from PIL import Image, ImageOps
-
 from mlp import cargar_pesos, predecir, salida
 from adaline.reconocimientonúmeros.datos import CARPETA
 
