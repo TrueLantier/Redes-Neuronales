@@ -1,4 +1,3 @@
-from pathlib import Path
 from adaline import cargar_pesos, predecir, salida
 from datos import CARPETA
 from predecir import preparar

@@ -8,7 +8,7 @@ def crear_red(n_neuronas=10, n_entradas=784):
 
 
 def salida(W, b, x):
-    """Salida lineal (sin escalon) de las 10 neuronas para una imagen."""
+    """Salida lineal (sin escalón) de las 10 neuronas para una imagen."""
     return W @ x + b
 
 
@@ -29,7 +29,7 @@ def entrenar(X, y, epocas=10, alfa=0.001):
         suma = 0.0
         for i in rng.permutation(len(X)):   # orden distinto en cada epoca
             suma += corregir(W, b, X[i], deseadas[i], alfa)
-        print(f"Epoca {epoca + 1}: error cuadratico medio = {suma / len(X):.4f}")
+        print(f"Época {epoca + 1}: error cuadrático medio = {suma / len(X):.4f}")
 
     return W, b
 

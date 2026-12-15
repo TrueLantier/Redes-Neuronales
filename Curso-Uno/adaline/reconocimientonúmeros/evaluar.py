@@ -1,6 +1,6 @@
 import numpy as np
 
-from adaline import cargar_pesos, predecir
+from adaline.reconocimientonúmeros.adaline import cargar_pesos, predecir
 from datos import CARPETA, cargar
 
 _, _, X_test, y_test = cargar()

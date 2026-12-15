@@ -25,7 +25,7 @@ TARGETS = {
     "primos":     [0, 0, 1, 1, 0, 1, 0, 1, 0, 0],
 }
 
-OBJETIVO = "pares"   # <- cambia aqui: "pares", "mayores_a_5" o "primos"
+OBJETIVO = "mayores_a_5"   # <- cambia aqui: "pares", "mayores_a_5" o "primos"
 
 T = TARGETS[OBJETIVO]
 W, b = entrenar(P, T, epocas=1000)

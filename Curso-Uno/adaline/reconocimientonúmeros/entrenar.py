@@ -1,4 +1,4 @@
-from adaline import entrenar, guardar
+from adaline.reconocimientonúmeros.adaline import entrenar, guardar
 from datos import CARPETA, cargar
 
 X_train, y_train, _, _ = cargar()
