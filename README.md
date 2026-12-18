@@ -1,15 +1,16 @@
-Redes Neuronales - Aprendizaje
+# Redes neuronales - Aprendizaje
 
 Repositorio dedicado al estudio y la experimentación con redes neuronales artificiales mediante implementaciones en Python. El objetivo es comprender cómo funcionan distintos modelos, cómo se entrenan y qué papel desempeñan sus componentes matemáticos y computacionales.
 
-Aquí se reúnen explicaciones, apuntes, ejercicios e implementaciones desarrolladas durante el aprendizaje de modelos como el Perceptrón, Adaline y las redes neuronales multicapa.
+Aquí se reúnen explicaciones, apuntes, ejercicios e implementaciones desarrolladas durante el aprendizaje de modelos como el perceptrón, Adaline y las redes neuronales multicapa.
 
-«Estado del contenido: el repositorio incluye implementaciones de Perceptrón, Adaline y redes neuronales multicapa. Se han desarrollado ejercicios de clasificación y reconocimiento de imágenes utilizando el conjunto de datos MNIST.»
+**Estado del contenido:** se han completado los ejercicios de Adaline y de una red neuronal multicapa para el reconocimiento de imágenes de dígitos manuscritos utilizando el conjunto de datos MNIST.
 
-Contenido
+## Contenido
 
-El material está organizado dentro de "Curso-Uno":
+El material está organizado dentro de `Curso-Uno`:
 
+```text
 Curso-Uno/
 ├── adaline/
 │   └── reconocimientonúmeros/
@@ -27,8 +28,9 @@ Curso-Uno/
     ├── notas.md
     ├── xor_red_multicapa.py
     └── reconocernúmeros/
+```
 
-1. Perceptrón
+### 1. Perceptrón
 
 Se incluyen distintas versiones del algoritmo del perceptrón, desde una implementación con Python puro hasta otras que utilizan NumPy para trabajar con vectores y matrices.
 
@@ -40,94 +42,102 @@ Entre los ejemplos y ejercicios disponibles se encuentran:
 - Ejercicios de clasificación de números según distintas categorías: pares, mayores que cinco y primos.
 - Notas explicativas sobre el funcionamiento y el entrenamiento del modelo.
 
-2. Adaline
+### 2. Adaline
 
-Se implementa la red Adaline (Adaptive Linear Neuron), un modelo que permite estudiar el aprendizaje mediante el ajuste de pesos basado en el error entre la salida lineal y el valor esperado.
+Se implementa la red Adaline (*Adaptive Linear Neuron*), un modelo que permite estudiar el aprendizaje mediante el ajuste de pesos basado en el error entre la salida lineal y el valor esperado.
 
-Además de su implementación y fundamentos matemáticos, se desarrolla un ejercicio de reconocimiento de imágenes de dígitos manuscritos utilizando el conjunto de datos MNIST.
+El ejercicio de reconocimiento de imágenes utiliza el conjunto de datos MNIST para trabajar con imágenes de dígitos manuscritos como entradas numéricas y abordar un problema de clasificación supervisada.
 
-Este ejercicio permite trabajar con imágenes como entradas numéricas y estudiar la aplicación de un modelo de aprendizaje supervisado a un problema de clasificación.
-
-3. Redes neuronales multicapa
+### 3. Redes neuronales multicapa
 
 Se incluyen implementaciones de redes neuronales multicapa para estudiar tanto problemas lógicos como tareas de reconocimiento de imágenes.
 
-XOR
+#### XOR
 
-Se incluye una red neuronal multicapa con arquitectura 2-2-1, utilizada para aprender la función lógica XOR.
+Se utiliza una red neuronal multicapa con arquitectura 2-2-1 para aprender la función lógica XOR.
 
-La implementación permite estudiar de forma explícita las principales etapas del entrenamiento:
+La implementación permite estudiar explícitamente las principales etapas del entrenamiento:
 
-- Propagación hacia delante (forward propagation).
-- Función de activación tangente hiperbólica ("tanh").
+- Propagación hacia delante (*forward propagation*).
+- Función de activación tangente hiperbólica (`tanh`).
 - Cálculo de la función de coste.
-- Retropropagación del error (backpropagation).
+- Retropropagación del error (*backpropagation*).
 - Actualización de pesos y sesgos mediante descenso del gradiente.
 
-Reconocimiento de imágenes
+#### Reconocimiento de imágenes
 
-También se desarrolla una red neuronal multicapa para el reconocimiento de dígitos manuscritos utilizando el conjunto de datos MNIST.
+También se implementa una red neuronal multicapa para reconocer dígitos manuscritos utilizando MNIST. Este ejercicio permite profundizar en el uso de arquitecturas con múltiples capas, la representación vectorial de imágenes y el entrenamiento de modelos para clasificación.
 
-Esta implementación permite profundizar en el uso de arquitecturas con múltiples capas, el procesamiento de imágenes representadas mediante vectores numéricos y el entrenamiento de modelos para problemas de clasificación.
+En conjunto, ambos ejercicios permiten estudiar las capacidades de las redes multicapa en problemas de distinta complejidad: desde el aprendizaje de relaciones lógicas hasta el reconocimiento de patrones en imágenes.
 
-Ambos ejercicios permiten estudiar diferentes capacidades de las redes multicapa, desde el aprendizaje de relaciones lógicas hasta el reconocimiento de patrones en imágenes.
+## Tecnologías
 
-Tecnologías
-
-- Python 3
-- NumPy, para las operaciones con arrays, matrices y cálculos numéricos.
-- Pillow, para el procesamiento y la manipulación de imágenes.
+- **Python 3**
+- **NumPy**, para operaciones con arrays, matrices y cálculos numéricos.
+- **Pillow**, para el procesamiento y la manipulación de imágenes.
 
 Algunos ejercicios del perceptrón están implementados con Python puro y no necesitan NumPy.
 
-Requisitos e instalación
+## Requisitos e instalación
 
 Se recomienda utilizar un entorno virtual para mantener aisladas las dependencias del proyecto.
 
 1. Clona el repositorio:
-   
-   git clone https://github.com/TrueLantier/Redes-Neuronales-Aprendizaje.git
-cd Redes-Neuronales-Aprendizaje
+
+   ```bash
+   git clone https://github.com/TrueLantier/Redes-Neuronales.git
+   cd Redes-Neuronales
+   ```
 
 2. Crea y activa un entorno virtual (opcional, pero recomendado):
-   
+
+   ```bash
    python3 -m venv .venv
-source .venv/bin/activate
-   
-   En Windows, la activación se realiza con:
-   
-   .venv\Scripts\activate
+   source .venv/bin/activate
+   ```
+
+   En Windows, utiliza:
+
+   ```powershell
+   .venv\\Scripts\\activate
+   ```
 
 3. Instala las dependencias:
-   
+
+   ```bash
    python -m pip install numpy pillow
+   ```
 
-Ejecutar algunos ejemplos
+## Ejecutar algunos ejemplos
 
-Desde la raíz del repositorio, puedes ejecutar los siguientes programas:
+Desde la raíz del repositorio, puedes ejecutar los siguientes programas.
 
-Perceptrón para la compuerta OR:
+**Perceptrón para la compuerta OR:**
 
+```bash
 python "Curso-Uno/perceptrón/Perceptron.py"
+```
 
-Ejercicio de reconocimiento de números:
+**Ejercicio de reconocimiento de números:**
 
+```bash
 python "Curso-Uno/perceptrón/ReconocimientoNumeros.py"
+```
 
-Red multicapa para XOR:
+**Red multicapa para XOR:**
 
+```bash
 python "Curso-Uno/redesmulticapa/xor_red_multicapa.py"
+```
 
 Los ejercicios de reconocimiento de imágenes de Adaline y de la red multicapa se encuentran en sus respectivos directorios:
 
-- "Curso-Uno/adaline/reconocimientonúmeros/"
-- "Curso-Uno/redesmulticapa/reconocernúmeros/"
+- `Curso-Uno/adaline/reconocimientonúmeros/`
+- `Curso-Uno/redesmulticapa/reconocernúmeros/`
 
-Consulta los archivos de cada directorio para conocer sus respectivos puntos de entrada y requisitos de ejecución.
+Consulta los archivos de cada directorio para identificar sus puntos de entrada y posibles requisitos adicionales. Los programas pueden ejecutarse de manera independiente.
 
-Los programas pueden ejecutarse de manera independiente. Consulta los archivos Markdown de cada directorio para conocer el desarrollo teórico y los detalles de las implementaciones.
-
-Propósito
+## Propósito
 
 Este repositorio tiene un enfoque principalmente educativo. Busca estudiar los fundamentos de las redes neuronales implementando sus algoritmos y operaciones de manera explícita, en lugar de depender desde el principio de frameworks de alto nivel.
 
