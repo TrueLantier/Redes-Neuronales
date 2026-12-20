@@ -3,6 +3,7 @@ import numpy as np
 """
 1 Creación y manipulación de arrays.
 """
+print(1)
 
 entradas1 = np.array([0.5, 0.8, 0.2]) # Array. Formas distintas.
 entradas2 = np.array((0.5, 0.8, 0.2))
@@ -30,6 +31,7 @@ print(valores)
 """
 2 Operaciónes matemáticas y álgebra lineal.
 """
+print(f"\n2")
 
 a = np.array([1, 2, 3])
 b = np.array([4, 5, 6])
@@ -59,6 +61,86 @@ matriz = np.array([
     [4, 5, 6]
 ])
 
-print(np.sum(matriz, axis=0)) # Especificar ejes, filas.
+print(np.sum(matriz, axis=0)) # Especificar ejes -> filas.
 print(np.sum(matriz, axis=1))
+
+errores = np.array([0.2, 0.4, 0.1, 0.3])
+media = np.mean(errores)
+
+### mse = np.mean((salidas_reales - salidas_predichas) ** 2) ### MSE
+
+valores = np.array([0.2, 0.8, 0.4, 0.1])
+
+print(np.max(valores))  # 0.8
+print(np.min(valores))  # 0.1
+
+probabilidades = np.array([0.1, 0.7, 0.2])
+clase = np.argmax(probabilidades) # Índice del valor máximo
+
+errores = np.array([-0.5, 0.2, -0.1])
+print(np.abs(errores)) # Valor absoluto
+
+"""
+3 Generación de números aleatorios
+"""
+print(f"\n3")
+
+rng = np.random.default_rng()
+pesos = rng.random((3, 2)) # Valores "aleatorios" con distribución uniforme entre 0 y 1.
+print(pesos)
+
+# Genera valores siguiendo una distribución normal (gaussiana).
+# rng.normal(loc, scale, size)
+# - loc: media de la distribución.
+# - scale: desviación estándar.
+# - size: dimensiones del array que queremos generar.
+pesos = rng.normal(0, 0.1, size=(3, 2))
+
+indices = rng.integers(0, 100, size=10) # Genera números enteros aleatorios
+datos = np.array([1, 2, 3, 4, 5])
+rng.shuffle(datos) # Mezcla los elementos de un array, modifica original
+datos = np.array([1, 2, 3, 4, 5])
+mezclados = rng.permutation(datos) # No modifica original
+
+"""
+4 Funciones matemáticas y funciones de activación
+"""
+print(f"\n4")
+
+x = np.array([0, 1, 2])
+print(np.exp(x)) # Exponencial e de cada elemento del array
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x)) # Sigmoide logarítmica
+
+resultado = np.tanh(x) # Tangente hiperbólica
+
+x = np.array([-2, -1, 0, 1, 2])
+resultado = np.maximum(0, x) # ReLu
+def relu(x):
+    return np.maximum(0, x)
+print(resultado)
+
+x = np.array([-2, -1, 0, 1, 2])
+resultado = np.clip(x, 0, 1) # Limita los valores de un array a un intervalo determinado
+print(resultado)
+
+x = 10
+resultado = np.log(x) # ln(x)
+np.sqrt(x)
+np.square(x)
+
+"""
+5 Manipulación de dimensiones
+"""
+print(f"\n5")
+
+matriz = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+print(matriz.shape) # Devolver dimensiones del array
+print(matriz.ndim) # Número de dimensiones
+print(matriz.size) # Número de elementos
+
 
