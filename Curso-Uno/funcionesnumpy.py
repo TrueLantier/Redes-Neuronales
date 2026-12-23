@@ -3,7 +3,7 @@ import numpy as np
 """
 1 Creación y manipulación de arrays.
 """
-print(1)
+print("1:")
 
 entradas1 = np.array([0.5, 0.8, 0.2]) # Array. Formas distintas.
 entradas2 = np.array((0.5, 0.8, 0.2))
@@ -31,7 +31,7 @@ print(valores)
 """
 2 Operaciónes matemáticas y álgebra lineal.
 """
-print(f"\n2")
+print(f"\n2:")
 
 a = np.array([1, 2, 3])
 b = np.array([4, 5, 6])
@@ -83,7 +83,7 @@ print(np.abs(errores)) # Valor absoluto
 """
 3 Generación de números aleatorios
 """
-print(f"\n3")
+print(f"\n3:")
 
 rng = np.random.default_rng()
 pesos = rng.random((3, 2)) # Valores "aleatorios" con distribución uniforme entre 0 y 1.
@@ -105,7 +105,7 @@ mezclados = rng.permutation(datos) # No modifica original
 """
 4 Funciones matemáticas y funciones de activación
 """
-print(f"\n4")
+print(f"\n4:")
 
 x = np.array([0, 1, 2])
 print(np.exp(x)) # Exponencial e de cada elemento del array
@@ -122,7 +122,7 @@ def relu(x):
 print(resultado)
 
 x = np.array([-2, -1, 0, 1, 2])
-resultado = np.clip(x, 0, 1) # Limita los valores de un array a un intervalo determinado
+resultado = np.clip(x, 0, 1) # Limita los valores de un array a un intervalo determinado.
 print(resultado)
 
 x = 10
@@ -133,14 +133,75 @@ np.square(x)
 """
 5 Manipulación de dimensiones
 """
-print(f"\n5")
+print(f"\n5:")
 
 matriz = np.array([
     [1, 2, 3],
     [4, 5, 6]
 ])
-print(matriz.shape) # Devolver dimensiones del array
-print(matriz.ndim) # Número de dimensiones
-print(matriz.size) # Número de elementos
+print(matriz.shape) # Devolver dimensiones del array.
+print(matriz.ndim) # Número de dimensiones.
+print(matriz.size) # Número de elementos.
 
+datos = np.array([1, 2, 3, 4, 5, 6])
+matriz = datos.reshape(2, 3) # Modificar la forma del array sin cambiar sus elementos (2,3).
+x = np.array([1, 2, 3])
+resultado = np.expand_dims(x, axis=0) # Añade una dimensión en una posición determinada.
 
+a = np.array([1, 2])
+b = np.array([3, 4])
+resultado = np.concatenate((a, b)) # Permite unir arrays existentes.
+# También puedes utilizar np.vstack() para unir verticalmente o np.hstack() para unir horizontalmente.
+
+"""
+6 Broadcasting, tipos de datos e indexación
+"""
+print(f"\n6:")
+
+X = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+X[1, 2] # Elemento de fila 1 y columna 2.
+X[:, 1] # Seleccionar columna.
+b = np.array([10, 20, 30])
+print(X + b)
+X = np.array([1, 2, 3])
+print(X.dtype) # Devuelve el tipo de dato de los elementos del array.
+X = np.array([1, 2, 3], dtype=np.float64) # Se puede especificar
+
+X = np.array([1, 5, 8, 2, 9])
+resultado = X[X > 5] # Indexación booleana. Permite seleccionar elementos que cumplan determinadas condiciones.
+
+"""
+
+import numpy as np
+
+# Generador de números aleatorios
+rng = np.random.default_rng(42)
+
+# Entradas de la neurona
+X = np.array([0.5, 0.8, 0.2])
+
+# Inicialización de pesos
+W = rng.normal(0, 0.1, size=3)
+
+# Sesgo
+b = 0.1
+
+# Suma ponderada
+z = np.dot(X, W) + b
+
+# Función de activación
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+# Salida de la neurona
+y = sigmoid(z)
+
+print("Entradas:", X)
+print("Pesos:", W)
+print("Suma ponderada:", z)
+print("Salida:", y)
+
+"""
