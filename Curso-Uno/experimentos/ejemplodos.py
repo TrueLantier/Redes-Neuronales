@@ -57,7 +57,7 @@ nulo = np.zeros(2).T
 def hardlim(n):
     return np.where(n >= 0, 1.0, 0.0)
 
-for i in range(1000):
+for i in range(100):
     errores = 0
     for x, y in zip(casos, casosRespuestas):
         predicción = hardlim(x @ W + b)

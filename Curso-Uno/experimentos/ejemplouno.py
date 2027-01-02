@@ -1,3 +1,5 @@
+from contextlib import nullcontext
+
 import numpy as np
 
 """
@@ -20,6 +22,7 @@ rng = np.random.default_rng(42)
 W = rng.random(2)
 b = 0.0
 lr = 1.0 # Taza de aprendizaje (learning rate)
+epocas = 0
 
 def hardlim(n):
     return 1 if n >= 0 else 0
@@ -35,9 +38,10 @@ for i in range(100):
             b = b + lr * e
             errores += 1
     if errores == 0:
+        epocas = i
         break
 
-print(f"Convergió en {i} épocas")
+print(f"Convergió en {epocas} épocas")
 print("W =", W, " b =", b)
 
 resultado = np.array([hardlim(x @ W + b) for x in tests])
