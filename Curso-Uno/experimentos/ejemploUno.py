@@ -1,5 +1,9 @@
 import numpy as np
 
+"""
+Clasificar manzanas y piñas usando el perceptrón.
+"""
+
 tests = np.array([
     [2, 0], [1.8, 0.1], [0.7, 0.2],
     [0.2, -1], [0.3, -0.5], [0.42, -0.41]

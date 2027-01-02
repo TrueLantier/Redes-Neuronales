@@ -1,5 +1,9 @@
 import numpy as np
 
+"""
+Clasificar libros en 2 formas usando el perceptrón.
+"""
+
 tests = np.array([
     [4.5,  9],    # p8
     [1.0,  4],   # p2
